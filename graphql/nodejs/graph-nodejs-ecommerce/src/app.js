@@ -11,8 +11,8 @@ require('dotenv').config();
 // Middleware to extract user from JWT
 const authMiddleware = (req, res, next) => {
   const authHeader = req.headers.authorization;
-
-  if (authHeader && authHeader.startsWith('Bearer ')) {
+  
+  if (authHeader?.startsWith('Bearer ')) {
     const token = authHeader.split(' ')[1];
     try {
       const user = jwt.verify(token, process.env.JWT_SECRET);
