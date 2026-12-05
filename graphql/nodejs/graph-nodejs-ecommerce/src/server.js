@@ -1,4 +1,4 @@
-const { ApolloServer } = require('apollo-server');
+const { ApolloServer, AuthenticationError } = require('apollo-server');
 const jwt = require('jsonwebtoken');
 const connectDB = require('./config/db');
 const typeDefs = require('./schema/typeDefs');
@@ -23,7 +23,7 @@ const server = new ApolloServer({
         const user = jwt.verify(token, process.env.JWT_SECRET);
         return { user };
       } catch (error) {
-        throw new Error('Invalid token');
+        throw new AuthenticationError('Invalid token');
       }
     }
     return {};
