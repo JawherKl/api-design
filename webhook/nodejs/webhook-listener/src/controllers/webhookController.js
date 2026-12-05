@@ -20,6 +20,8 @@ exports.getWebhookEvents = async (req, res) => {
         const events = await WebhookEvent.find().sort({ receivedAt: -1 });
         res.json(events);
     } catch (error) {
-        res.status(500).json({ error: "Internal Server Error" });
+        // Keep the full error in server logs, but don't expose database details to clients.
+        console.error("Error retrieving webhook events:", error);
+        res.status(500).json({ error: "Failed to retrieve webhook events" });
     }
 };
