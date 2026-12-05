@@ -17,20 +17,23 @@ const setupWebSocket = (server) => {
       const { type, data } = JSON.parse(message);
 
       switch (type) {
-        case 'CREATE_TASK':
+        case 'CREATE_TASK': {
           const newTask = await taskService.createTask(data);
           broadcast({ type: 'TASK_CREATED', data: newTask });
           break;
+        }
 
-        case 'UPDATE_TASK':
+        case 'UPDATE_TASK': {
           const updatedTask = await taskService.updateTask(data.id, data);
           broadcast({ type: 'TASK_UPDATED', data: updatedTask });
           break;
+        }
 
-        case 'DELETE_TASK':
+        case 'DELETE_TASK': {
           await taskService.deleteTask(data.id);
           broadcast({ type: 'TASK_DELETED', data: { id: data.id } });
           break;
+        }
       }
     });
 
