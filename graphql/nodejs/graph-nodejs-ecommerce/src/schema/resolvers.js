@@ -74,7 +74,9 @@ const resolvers = {
       if (!context.user) {
         throw new Error('Authentication required');
       }
-      const userId = mongoose.Types.ObjectId.createFromHexString(String(context.user.id));
+      const userId = mongoose.Types.ObjectId.createFromHexString(
+        String(context.user.id)
+      );
       return await reviewService.createReview({ userId, productId, rating, comment });
     },
   },
