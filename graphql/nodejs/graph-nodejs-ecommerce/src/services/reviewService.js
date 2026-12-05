@@ -8,7 +8,9 @@ const reviewService = {
   },
   async createReview({ userId, productId, rating, comment }) {
     // Check if product exists
-    const productObjectId = new mongoose.Types.ObjectId(productId);
+    const productObjectId = mongoose.Types.ObjectId.createFromHexString(
+      String(productId)
+    );
     const product = await Product.findById(productObjectId);
     if (!product) throw new Error('Product not found');
 
