@@ -21,5 +21,4 @@ const close = async () => {
   }
 };
 
-// module.exports = { connect, close };
 module.exports = { connect, close };
