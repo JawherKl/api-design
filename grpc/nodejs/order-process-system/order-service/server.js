@@ -20,7 +20,7 @@ let orders = {};
 
 // Implement CreateOrder RPC
 const createOrder = async (call, callback) => {
-  const { customer_id, items } = call.request;
+  const { customer_id } = call.request;
 
   try {
     const newOrder = await db.Order.create({
