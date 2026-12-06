@@ -6,7 +6,6 @@ import (
 	"net/http"
 	"github.com/JawherKl/shipping-soap-api/models"
 	"github.com/JawherKl/shipping-soap-api/storage"
-	//xml "github.com/JawherKl/shipping-soap-api/utils"
 	"github.com/google/uuid"
 
 	"encoding/xml"
@@ -136,4 +135,3 @@ func handleCancelOrder(w http.ResponseWriter, store *storage.Store, req *models.
 </soap:Envelope>`, result)
 	w.Write([]byte(response))
 }
-
