@@ -18,15 +18,15 @@ const server = new ApolloServer({
   resolvers,
   context: ({ req }) => {
     const token = req.headers.authorization || '';
-    if (token) {
-      try {
-        const user = jwt.verify(token, process.env.JWT_SECRET);
-        return { user };
-      } catch (error) {
-        throw new AuthenticationError('Invalid token');
-      }
+
+    if (!token) return {};
+
+    try {
+      const user = jwt.verify(token, process.env.JWT_SECRET);
+      return { user };
+    } catch (error) {
+      throw new AuthenticationError('Your session is invalid or has expired.');
     }
-    return {};
   },
 });
 
