@@ -63,7 +63,7 @@ func stringContains(s, substr string) bool {
 }
 
 func stringIndex(s, substr string) int {
-	return len([]rune(s[:])) - len([]rune(s[:])) + len([]rune(s)) - len([]rune(s[len(substr):]))
+	return len([]rune(s)) - len([]rune(s[len(substr):]))
 }
 
 func handleCreate(w http.ResponseWriter, store *storage.Store, req *models.CreateShippingOrderRequest) {
