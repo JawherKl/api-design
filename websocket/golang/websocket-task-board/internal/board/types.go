@@ -3,7 +3,7 @@ package board
 type Task struct {
 	ID     string `json:"id"`
 	Title  string `json:"title"`
-	Status string `json:"status"` // e.g., "todo", "in_progress", "done"
+	Status string `json:"status"`
 }
 
 type Message struct {
