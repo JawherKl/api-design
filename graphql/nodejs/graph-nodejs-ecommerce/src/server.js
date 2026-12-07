@@ -1,3 +1,5 @@
+import { AuthenticationError } from 'apollo-server-express';
+
 const { ApolloServer, AuthenticationError } = require('apollo-server');
 const jwt = require('jsonwebtoken');
 const connectDB = require('./config/db');
@@ -25,7 +27,11 @@ const server = new ApolloServer({
       const user = jwt.verify(token, process.env.JWT_SECRET);
       return { user };
     } catch (error) {
-      throw new AuthenticationError('Your session is invalid or has expired.');
+      console.error('Authentication failed:', error);
+    
+      throw new AuthenticationError(
+        'Your session is invalid or has expired.',
+      );
     }
   },
 });
