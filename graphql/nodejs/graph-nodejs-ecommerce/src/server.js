@@ -1,5 +1,3 @@
-import { AuthenticationError } from 'apollo-server-express';
-
 const { ApolloServer, AuthenticationError } = require('apollo-server');
 const jwt = require('jsonwebtoken');
 const connectDB = require('./config/db');
