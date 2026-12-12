@@ -131,7 +131,13 @@ We welcome contributions! Feel free to:
 
 ---
 
-## Stargazers over time 🌟
+## 🌟 Star History
 
-[![Stargazers over time](https://starchart.cc/JawherKl/api-design.svg?variant=adaptive)](https://starchart.cc/JawherKl/api-design)
+<a href="https://www.star-history.com/?repos=jawherkl%2Fapi-design&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jawherkl/api-design&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jawherkl/api-design&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=jawherkl/api-design&type=date&legend=top-left" />
+ </picture>
+</a>
 
